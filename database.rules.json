@@ -2,7 +2,7 @@
   "rules": {
     "santa": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'REPLACE_WITH_SANTA_UID'",
+      ".write": "auth != null && auth.uid === '3MAi4wSn6cYOkGCdzqvO3MSgM9A3'",
       "active": {
         ".validate": "newData.isBoolean()"
       },
