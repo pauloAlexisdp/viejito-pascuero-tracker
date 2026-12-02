@@ -112,17 +112,15 @@ button.link {
 .santa-marker { background: none; border: 0; }
 .santa {
   position: relative;
-  width: 72px;
-  height: 72px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  width: 150px;
+  height: 86px;
   animation: fly 1.6s ease-in-out infinite;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
   cursor: pointer;
 }
-.santa-emoji { font-size: 48px; line-height: 1; z-index: 1; }
-.santa-sleigh { font-size: 34px; line-height: 1; margin-left: -18px; }
+.santa-flip { width: 100%; height: 100%; transition: transform 0.4s ease; }
+.santa.facing-left .santa-flip { transform: scaleX(-1); }
+.santa-art { display: block; width: 100%; height: 100%; overflow: visible; }
 .santa-bubble {
   position: absolute;
   bottom: 100%;
@@ -148,7 +146,7 @@ button.link {
   border-top-color: #fff;
 }
 .santa.speaking .santa-bubble { animation: bubble 3s ease forwards; }
-.santa.speaking .santa-emoji { animation: laugh 0.25s ease-in-out 8; }
+.santa.speaking .santa-art { animation: laugh 0.25s ease-in-out 8; transform-origin: 50% 90%; }
 
 @keyframes fly {
   0%, 100% { transform: translateY(0); }
@@ -156,7 +154,7 @@ button.link {
 }
 @keyframes laugh {
   0%, 100% { transform: rotate(0); }
-  50% { transform: rotate(-10deg) scale(1.08); }
+  50% { transform: rotate(-5deg) scale(1.06); }
 }
 @keyframes bubble {
   0% { opacity: 0; transform: translateX(-50%) scale(0); }
@@ -188,7 +186,7 @@ button.link {
 }
 .splash-card h2 { margin: 8px 0; }
 .splash-card p { opacity: 0.85; }
-.splash-santa { font-size: 72px; animation: fly 1.6s ease-in-out infinite; }
+.splash-santa { width: 180px; margin: 0 auto; animation: fly 1.6s ease-in-out infinite; }
 
 /* ---------- Tracker ---------- */
 body.tracker {

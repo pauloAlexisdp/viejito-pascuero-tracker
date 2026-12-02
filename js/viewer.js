@@ -13,6 +13,7 @@ import { firebaseConfig, isConfigured } from './firebase-config.js';
 import { startSnow, startFrost } from './effects.js';
 import { createHoHoHo } from './sound.js';
 import { distanceMeters } from './geo.js';
+import { SANTA_SVG } from './santa-art.js';
 
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago, Chile
 const STALE_AFTER_MS = 2 * 60 * 1000;
@@ -25,6 +26,7 @@ const statusEl = document.getElementById('status');
 const soundBtn = document.getElementById('sound-btn');
 const followBtn = document.getElementById('follow-btn');
 const splash = document.getElementById('splash');
+document.getElementById('splash-santa').innerHTML = SANTA_SVG;
 
 startSnow(document.getElementById('snow'));
 startFrost(document.getElementById('frost'));
@@ -44,11 +46,10 @@ const santaIcon = L.divIcon({
   html: `
     <div class="santa">
       <div class="santa-bubble">¡Jo jo jo! ¡Feliz Navidad!</div>
-      <div class="santa-emoji">🎅</div>
-      <div class="santa-sleigh">🛷</div>
+      <div class="santa-flip">${SANTA_SVG}</div>
     </div>`,
-  iconSize: [72, 72],
-  iconAnchor: [36, 60],
+  iconSize: [150, 86],
+  iconAnchor: [75, 80],
 });
 
 const pathPoints = new Map();
@@ -191,6 +192,10 @@ function handleCurrent(current) {
     santaMarker.on('click', hoHoHo);
     hoHoHo();
   } else {
+    const dLng = target.lng - santaMarker.getLatLng().lng;
+    if (Math.abs(dLng) > 1e-6) {
+      santaMarker.getElement()?.querySelector('.santa')?.classList.toggle('facing-left', dLng < 0);
+    }
     animateSantaTo(target);
     if (following) map.panTo(target, { animate: true, duration: MOVE_ANIMATION_MS / 1000 });
     if (state.active && Date.now() - lastHoHoHoAt > HOHOHO_EVERY_MS) hoHoHo();
