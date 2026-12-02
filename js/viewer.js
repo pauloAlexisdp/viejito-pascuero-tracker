@@ -9,11 +9,11 @@ import {
   onChildAdded,
   onChildRemoved,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=6';
-import { startSnow, startFrost } from './effects.js?v=6';
-import { createSleighSound } from './sound.js?v=6';
-import { distanceMeters } from './geo.js?v=6';
-import { SANTA_SVG } from './santa-art.js?v=6';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=7';
+import { startSnow, startFrost } from './effects.js?v=7';
+import { createSleighSound } from './sound.js?v=7';
+import { distanceMeters } from './geo.js?v=7';
+import { SANTA_SVG } from './santa-art.js?v=7';
 
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago, Chile
 const STALE_AFTER_MS = 2 * 60 * 1000;

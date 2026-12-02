@@ -3,7 +3,7 @@
 // otherwise it starts silently on the visitor's first touch, click or key.
 
 const LOOP_URL = 'assets/sleigh-loop.m4a';
-const LOOP_SECONDS = 20.8;   // exact length of the loop built from the original clip
+const LOOP_SECONDS = 10.4;   // exact length of the loop built from the original clip
 const HOHOHO_AT = 1.0;       // where the laugh sits inside the loop
 const VOLUME = 0.8;
 const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
@@ -21,7 +21,7 @@ function firstAudibleSecond(buffer) {
 export function createSleighSound({ onHoHoHo = () => {} } = {}) {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const audioCtx = new AudioCtx();
-  const loopBuffer = fetch(LOOP_URL)
+  const loopBuffer = fetch(`${LOOP_URL}?v=7`)
     .then((res) => res.arrayBuffer())
     .then((bytes) => audioCtx.decodeAudioData(bytes));
   let started = false;
