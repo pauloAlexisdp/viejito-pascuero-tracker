@@ -9,11 +9,11 @@ import {
   onChildAdded,
   onChildRemoved,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=7';
-import { startSnow, startFrost } from './effects.js?v=7';
-import { createSleighSound } from './sound.js?v=7';
-import { distanceMeters } from './geo.js?v=7';
-import { SANTA_SVG } from './santa-art.js?v=7';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=8';
+import { startSnow, startFrost } from './effects.js?v=8';
+import { createSleighSound } from './sound.js?v=8';
+import { distanceMeters } from './geo.js?v=8';
+import { SANTA_SVG } from './santa-art.js?v=8';
 
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago, Chile
 const STALE_AFTER_MS = 2 * 60 * 1000;
@@ -67,7 +67,19 @@ function hoHoHo() {
   el.classList.add('speaking');
 }
 
-createSleighSound({ onHoHoHo: hoHoHo });
+// The hint only appears if the browser didn't let the sound autoplay.
+const soundHint = document.getElementById('sound-hint');
+let soundStarted = false;
+createSleighSound({
+  onHoHoHo: hoHoHo,
+  onStart: () => {
+    soundStarted = true;
+    soundHint.hidden = true;
+  },
+});
+setTimeout(() => {
+  if (!soundStarted) soundHint.hidden = false;
+}, 800);
 
 // --- Follow mode ---
 let following = true;

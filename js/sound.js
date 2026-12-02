@@ -18,10 +18,10 @@ function firstAudibleSecond(buffer) {
   return 0;
 }
 
-export function createSleighSound({ onHoHoHo = () => {} } = {}) {
+export function createSleighSound({ onHoHoHo = () => {}, onStart = () => {} } = {}) {
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const audioCtx = new AudioCtx();
-  const loopBuffer = fetch(`${LOOP_URL}?v=7`)
+  const loopBuffer = fetch(`${LOOP_URL}?v=8`)
     .then((res) => res.arrayBuffer())
     .then((bytes) => audioCtx.decodeAudioData(bytes));
   let started = false;
@@ -53,6 +53,7 @@ export function createSleighSound({ onHoHoHo = () => {} } = {}) {
       const startTime = audioCtx.currentTime;
       source.start(startTime, source.loopStart);
       scheduleHoHoHo(startTime);
+      onStart();
       for (const ev of UNLOCK_EVENTS) document.removeEventListener(ev, unlock);
     } catch {
       started = false;

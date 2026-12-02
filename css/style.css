@@ -163,6 +163,28 @@ button.link {
   100% { opacity: 0; transform: translateX(-50%) scale(0.8); }
 }
 
+/* Shown until the browser lets the page play sound */
+.sound-hint {
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: var(--red);
+  font-weight: 700;
+  pointer-events: none;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.sound-hint[hidden] { display: none; }
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.06); }
+}
+
 /* ---------- Tracker ---------- */
 body.tracker {
   min-height: 100%;
@@ -219,5 +241,5 @@ input {
 .secondary-actions a { color: var(--ice); padding: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .santa { animation: none; }
+  .santa, .sound-hint { animation: none; }
 }
