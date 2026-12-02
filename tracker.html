@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Modo Viejito Pascuero</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛷</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tracker">
+  <canvas id="snow" class="fx"></canvas>
+
+  <main class="panel">
+    <h1>🎅 Modo Viejito Pascuero</h1>
+
+    <section id="login-view">
+      <form id="login-form">
+        <label>Correo <input name="email" type="email" autocomplete="username" required></label>
+        <label>Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="big">Entrar</button>
+      </form>
+      <p id="login-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="track-view" hidden>
+      <p class="hint">Deja esta pantalla abierta y el celular cargando mientras repartes regalos. Si apagas la pantalla o cambias de app, el GPS se detiene.</p>
+
+      <button id="start-btn" type="button" class="big">🛷 Iniciar recorrido</button>
+      <button id="stop-btn" type="button" class="big danger" hidden>⏹ Terminar recorrido</button>
+
+      <dl class="stats">
+        <dt>Estado</dt><dd id="stat-status">Detenido</dd>
+        <dt>Precisión GPS</dt><dd id="stat-accuracy">—</dd>
+        <dt>Envíos</dt><dd id="stat-sent">0</dd>
+        <dt>Último envío</dt><dd id="stat-last">—</dd>
+      </dl>
+
+      <div class="secondary-actions">
+        <a href="./" target="_blank" rel="noopener">Ver la página pública ↗</a>
+        <button id="clear-btn" type="button" class="link">🗑 Borrar ruta</button>
+        <button id="logout-btn" type="button" class="link">Salir (<span id="user-label"></span>)</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/tracker.js"></script>
+</body>
+</html>

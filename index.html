@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¿Dónde viene el Viejito Pascuero?</title>
+  <meta name="description" content="Sigue en vivo el recorrido del Viejito Pascuero">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="viewer">
+  <div id="map"></div>
+  <canvas id="frost" class="fx"></canvas>
+  <canvas id="snow" class="fx"></canvas>
+
+  <header class="title-card">
+    <h1>🎄 ¿Dónde viene el Viejito Pascuero?</h1>
+  </header>
+
+  <div class="controls">
+    <button id="sound-btn" type="button">🔕 Sonido apagado</button>
+    <button id="follow-btn" type="button" class="active">📍 Seguir al Viejito</button>
+  </div>
+
+  <div id="status" class="status-card" role="status">Conectando con el Polo Norte...</div>
+
+  <div id="splash" class="splash">
+    <div class="splash-card">
+      <div class="splash-santa">🎅</div>
+      <h2>¡El Viejito Pascuero viene en camino!</h2>
+      <p>Sigue su trineo en vivo por el mapa.</p>
+      <button id="enter-with-sound" type="button" class="big">🔔 Entrar con sonido</button>
+      <button id="enter-muted" type="button" class="link">Entrar sin sonido</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>

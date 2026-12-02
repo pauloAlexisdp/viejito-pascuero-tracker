@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "santa": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'REPLACE_WITH_SANTA_UID'",
+      "active": {
+        ".validate": "newData.isBoolean()"
+      },
+      "current": {
+        ".validate": "newData.hasChildren(['lat', 'lng', 'ts'])"
+      },
+      "path": {
+        "$pointId": {
+          ".validate": "newData.hasChildren(['lat', 'lng'])"
+        }
+      }
+    }
+  }
+}
