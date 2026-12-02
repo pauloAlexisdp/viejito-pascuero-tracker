@@ -73,10 +73,17 @@ ui.loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   ui.loginError.textContent = '';
   const form = new FormData(ui.loginForm);
+  const messages = {
+    'auth/invalid-credential': 'Correo o contraseña incorrectos',
+    'auth/invalid-email': 'El correo no es válido',
+    'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos y vuelve a probar',
+    'auth/network-request-failed': 'Sin conexión a internet',
+  };
   try {
-    await signInWithEmailAndPassword(auth, form.get('email'), form.get('password'));
-  } catch {
-    ui.loginError.textContent = 'Correo o contraseña incorrectos';
+    const email = String(form.get('email')).trim().toLowerCase();
+    await signInWithEmailAndPassword(auth, email, String(form.get('password')).trim());
+  } catch (error) {
+    ui.loginError.textContent = messages[error.code] ?? `No se pudo entrar (${error.code ?? error.message})`;
   }
 });
 
