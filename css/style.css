@@ -163,30 +163,24 @@ button.link {
   100% { opacity: 0; transform: translateX(-50%) scale(0.8); }
 }
 
-/* Splash */
-.splash {
+/* Shown until the browser lets the page play sound */
+.sound-hint {
   position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(11, 29, 51, 0.7);
-  backdrop-filter: blur(4px);
+  z-index: 1000;
+  left: 50%;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--red);
+  border-color: #fff;
+  font-weight: 700;
+  animation: pulse 1.4s ease-in-out infinite;
 }
-.splash[hidden] { display: none; }
-.splash-card {
-  width: min(400px, 100%);
-  text-align: center;
-  background: var(--night);
-  border: 2px solid var(--ice);
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 0 40px rgba(180, 220, 255, 0.4);
+.sound-hint[hidden] { display: none; }
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.06); }
 }
-.splash-card h2 { margin: 8px 0; }
-.splash-card p { opacity: 0.85; }
-.splash-santa { width: 180px; margin: 0 auto; animation: fly 1.6s ease-in-out infinite; }
 
 /* ---------- Tracker ---------- */
 body.tracker {
@@ -244,5 +238,5 @@ input {
 .secondary-actions a { color: var(--ice); padding: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .santa, .splash-santa { animation: none; }
+  .santa, .sound-hint { animation: none; }
 }

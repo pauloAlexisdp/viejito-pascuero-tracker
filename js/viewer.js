@@ -9,11 +9,11 @@ import {
   onChildAdded,
   onChildRemoved,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=4';
-import { startSnow, startFrost } from './effects.js?v=4';
-import { createHoHoHo } from './sound.js?v=4';
-import { distanceMeters } from './geo.js?v=4';
-import { SANTA_SVG } from './santa-art.js?v=4';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=5';
+import { startSnow, startFrost } from './effects.js?v=5';
+import { createHoHoHo } from './sound.js?v=5';
+import { distanceMeters } from './geo.js?v=5';
+import { SANTA_SVG } from './santa-art.js?v=5';
 
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago, Chile
 const STALE_AFTER_MS = 2 * 60 * 1000;
@@ -23,10 +23,8 @@ const MOVE_ANIMATION_MS = 1500;
 const DEMO = new URLSearchParams(location.search).has('demo');
 
 const statusEl = document.getElementById('status');
-const soundBtn = document.getElementById('sound-btn');
 const followBtn = document.getElementById('follow-btn');
-const splash = document.getElementById('splash');
-document.getElementById('splash-santa').innerHTML = SANTA_SVG;
+const soundHint = document.getElementById('sound-hint');
 
 startSnow(document.getElementById('snow'));
 startFrost(document.getElementById('frost'));
@@ -75,30 +73,15 @@ function hoHoHo() {
   el.classList.add('speaking');
 }
 
-function renderSoundButton() {
-  soundBtn.textContent = sound.enabled ? '🔔 Sonido activado' : '🔕 Sonido apagado';
-  soundBtn.classList.toggle('active', sound.enabled);
-}
-
-document.getElementById('enter-with-sound').addEventListener('click', () => {
-  sound.enable();
-  splash.hidden = true;
-  renderSoundButton();
+// Sound starts by itself if the browser allows it, otherwise on the first touch.
+sound.onUnlock(() => {
+  soundHint.hidden = true;
   hoHoHo();
 });
-document.getElementById('enter-muted').addEventListener('click', () => {
-  splash.hidden = true;
-  renderSoundButton();
-});
-soundBtn.addEventListener('click', () => {
-  if (sound.enabled) {
-    sound.disable();
-  } else {
-    sound.enable();
-    hoHoHo();
-  }
-  renderSoundButton();
-});
+for (const eventName of ['pointerdown', 'touchstart', 'keydown']) {
+  document.addEventListener(eventName, () => sound.unlock(), { passive: true });
+}
+sound.tryAutoStart();
 
 // --- Follow mode ---
 let following = true;
@@ -235,7 +218,6 @@ function startDemo() {
 
 if (DEMO) {
   startDemo();
-  if (new URLSearchParams(location.search).has('nosplash')) splash.hidden = true;
 } else if (isConfigured()) {
   const db = getDatabase(initializeApp(firebaseConfig));
   onValue(ref(db, 'santa/active'), (snap) => handleActive(snap.val()));

@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="viewer">
   <div id="map"></div>
@@ -20,25 +20,16 @@
   </header>
 
   <div class="controls">
-    <button id="sound-btn" type="button">🔕 Sonido apagado</button>
     <button id="follow-btn" type="button" class="active">📍 Seguir al Viejito</button>
   </div>
 
   <div id="status" class="status-card" role="status">Conectando con el Polo Norte...</div>
 
-  <div id="splash" class="splash">
-    <div class="splash-card">
-      <div class="splash-santa" id="splash-santa"></div>
-      <h2>¡El Viejito Pascuero viene en camino!</h2>
-      <p>Sigue su trineo en vivo por el mapa.</p>
-      <button id="enter-with-sound" type="button" class="big">🔔 Entrar con sonido</button>
-      <button id="enter-muted" type="button" class="link">Entrar sin sonido</button>
-    </div>
-  </div>
+  <button id="sound-hint" type="button" class="sound-hint">🔔 Toca la pantalla para escuchar al Viejito</button>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-  <script type="module" src="js/viewer.js?v=4"></script>
+  <script type="module" src="js/viewer.js?v=5"></script>
 </body>
 </html>
