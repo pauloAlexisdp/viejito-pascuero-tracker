@@ -9,22 +9,20 @@ import {
   onChildAdded,
   onChildRemoved,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=5';
-import { startSnow, startFrost } from './effects.js?v=5';
-import { createHoHoHo } from './sound.js?v=5';
-import { distanceMeters } from './geo.js?v=5';
-import { SANTA_SVG } from './santa-art.js?v=5';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=6';
+import { startSnow, startFrost } from './effects.js?v=6';
+import { createSleighSound } from './sound.js?v=6';
+import { distanceMeters } from './geo.js?v=6';
+import { SANTA_SVG } from './santa-art.js?v=6';
 
 const DEFAULT_CENTER = [-33.4489, -70.6693]; // Santiago, Chile
 const STALE_AFTER_MS = 2 * 60 * 1000;
-const HOHOHO_EVERY_MS = 60 * 1000;
 const MAX_PATH_POINTS = 2000;
 const MOVE_ANIMATION_MS = 1500;
 const DEMO = new URLSearchParams(location.search).has('demo');
 
 const statusEl = document.getElementById('status');
 const followBtn = document.getElementById('follow-btn');
-const soundHint = document.getElementById('sound-hint');
 
 startSnow(document.getElementById('snow'));
 startFrost(document.getElementById('frost'));
@@ -58,14 +56,10 @@ const pathLine = L.polyline([], {
   dashArray: '8 8',
 }).addTo(map);
 
-// --- Sound ---
-const sound = createHoHoHo();
-let lastHoHoHoAt = 0;
+// --- Speech bubble, synced with the "ho ho ho" in the background audio ---
 let santaMarker = null;
 
 function hoHoHo() {
-  lastHoHoHoAt = Date.now();
-  sound.play();
   const el = santaMarker?.getElement()?.querySelector('.santa');
   if (!el) return;
   el.classList.remove('speaking');
@@ -73,15 +67,7 @@ function hoHoHo() {
   el.classList.add('speaking');
 }
 
-// Sound starts by itself if the browser allows it, otherwise on the first touch.
-sound.onUnlock(() => {
-  soundHint.hidden = true;
-  hoHoHo();
-});
-for (const eventName of ['pointerdown', 'touchstart', 'keydown']) {
-  document.addEventListener(eventName, () => sound.unlock(), { passive: true });
-}
-sound.tryAutoStart();
+createSleighSound({ onHoHoHo: hoHoHo });
 
 // --- Follow mode ---
 let following = true;
@@ -181,7 +167,6 @@ function handleCurrent(current) {
     }
     animateSantaTo(target);
     if (following) map.panTo(target, { animate: true, duration: MOVE_ANIMATION_MS / 1000 });
-    if (state.active && Date.now() - lastHoHoHoAt > HOHOHO_EVERY_MS) hoHoHo();
   }
   renderStatus();
 }

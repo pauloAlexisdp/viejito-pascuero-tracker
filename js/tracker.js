@@ -15,9 +15,9 @@ import {
   remove,
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=5';
-import { startSnow } from './effects.js?v=5';
-import { distanceMeters } from './geo.js?v=5';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=6';
+import { startSnow } from './effects.js?v=6';
+import { distanceMeters } from './geo.js?v=6';
 
 const MIN_SEND_INTERVAL_MS = 3000;
 const FORCE_SEND_DISTANCE_M = 15;
